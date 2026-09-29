@@ -181,7 +181,7 @@ ul.clist li::before{content:"";position:absolute;left:2px;top:1.05em;width:7px;h
 .photo figcaption b{display:block;color:var(--ink);font-size:1rem;margin-bottom:2px}
 
 /* 合作單位 */
-.logo-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:22px}
+.logo-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px}
 .partner{background:#fff;border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 18px;text-align:center}
 .partner img{width:100%;max-width:150px;height:100px;object-fit:contain;margin:0 auto 14px}
 .partner b{font-size:.95rem;line-height:1.6;display:block}
@@ -236,7 +236,7 @@ ul.ticks li::before{content:"✓";position:absolute;left:2px;color:var(--accent)
 .article .table-wrap{margin:22px 0}
 .article .disclaimer{font-size:.85rem;color:var(--ink-soft);border-top:1px solid var(--hair);padding-top:18px;margin-top:28px}
 .post-cta{background:var(--tint);border:var(--border);border-radius:var(--radius);padding:26px 28px;margin:32px 0 6px}
-.post-cta h3{font-size:1.1rem;margin-bottom:8px}
+.post-cta h3{font-size:1.1rem;margin:0 0 8px}
 .post-cta p{color:var(--body-fg);font-size:.94rem;margin-bottom:18px}
 .post-cta .cta-row{justify-content:flex-start;margin-bottom:14px}
 .post-cta .more{display:inline-block;font-weight:700;color:var(--link);text-decoration:none;border-bottom:2px solid var(--underline)}
@@ -323,3 +323,12 @@ nav a:hover,nav a.on{background:rgba(107,158,99,.16);color:var(--primary-deep)}
 .btn-tel:hover{background:rgba(107,158,99,.10)}
 .float-line{border-radius:14px}
 .member:hover,.post:hover,.photo:hover{border-color:var(--primary)}
+/* 手機版浮動鈕改圓形圖示，避免蓋到頁面內的電話按鈕；文字只在視覺上隱藏 */
+@media(max-width:520px){
+  .float-line{width:52px;height:52px;padding:0;gap:0;font-size:0;justify-content:center;border-radius:50%;right:12px;bottom:12px}
+  .float-line .ico{width:24px;height:24px}
+}
+@media(max-width:360px){
+  .float-line{width:44px;height:44px;right:8px;bottom:8px}
+  .float-line .ico{width:22px;height:22px}
+}
