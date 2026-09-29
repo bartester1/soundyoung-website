@@ -70,6 +70,7 @@ h3{font-weight:700}
 .btn-line:hover{background:#05b04c}
 .cta-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .cta-row.start{justify-content:flex-start}
+p+.cta-row{margin-top:18px}
 
 /* 格線 */
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -183,7 +184,7 @@ ul.clist li::before{content:"";position:absolute;left:2px;top:1.05em;width:7px;h
 /* 合作單位 */
 .logo-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px}
 .partner{background:#fff;border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 18px;text-align:center}
-.partner img{width:100%;max-width:150px;height:100px;object-fit:contain;margin:0 auto 14px}
+.partner img{width:100%;max-width:240px;height:100px;object-fit:contain;margin:0 auto 14px}
 .partner b{font-size:.95rem;line-height:1.6;display:block}
 .partner .contact{display:block;margin-top:8px;font-size:.84rem;color:var(--ink-soft);line-height:1.7}
 .partner .contact a{color:var(--link);font-weight:700;text-decoration:none;border-bottom:1px solid var(--underline);white-space:nowrap}
