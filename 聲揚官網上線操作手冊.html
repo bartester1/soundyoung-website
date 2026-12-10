@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聲揚官網上線操作手冊</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   Ops Doc 樣式 · 抽自 CpWebServices/api.html 與 RetestProbeMap_SPEC.html
+   單一 HTML、零外部依賴（不載字型、不載 CDN）、可直接列印成 PDF
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#ffffff; --alt:#f7f9fb;
+  --fg:#16191d; --muted:#5f6b7a; --faint:#8b95a3;
+  --line:#e3e8ee; --line2:#cfd7e0;
+  --pri:#0b6bcb; --pri-d:#075099; --pri-bg:#eef5fd; --pri-line:#bcd8f5;
+  --warn:#8a5a00; --warn-bg:#fff8e8; --warn-line:#f2d08a;
+  --ok:#146c43; --ok-bg:#eefaf3; --ok-line:#b7e2c9;
+  --bad:#b42318; --bad-bg:#fef3f2; --bad-line:#f4c4c0;
+  --code:#f2f5f8; --paper:#f5f5f5;
+  --r:10px;
+  --sh:0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
+  --sh2:0 4px 12px rgba(16,24,40,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:var(--bg);color:var(--fg);
+     font:16px/1.8 "Segoe UI","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+     -webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+code,pre{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace}
+code{font-size:13.5px;background:var(--code);padding:2px 6px;border-radius:4px;
+     border:1px solid rgba(0,0,0,.04);white-space:nowrap}
+pre{background:var(--code);border:1px solid var(--line);border-radius:var(--r);
+    padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.7;margin:0}
+pre code{background:none;border:0;padding:0;white-space:pre}
+pre b{color:var(--pri-d)}
+pre .cm{color:var(--muted)}
+a{color:var(--pri);text-underline-offset:2px}
+strong,b{font-weight:600}
+
+/* ── 頁首 ───────────────────────────── */
+.hero{background:linear-gradient(180deg,var(--pri-bg),var(--bg));border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:52px;padding-bottom:36px}
+.hero .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:1.4px;color:var(--pri);
+               background:#fff;border:1px solid var(--pri-line);display:inline-block;
+               padding:4px 11px;border-radius:20px}
+.hero h1{font-size:34px;line-height:1.3;margin:14px 0 10px;letter-spacing:-.4px}
+.hero p.lead{font-size:17.5px;color:var(--muted);margin:0;max-width:900px}
+.entry{margin-top:26px;background:#fff;border:1px solid var(--line2);border-left:4px solid var(--pri);
+       border-radius:var(--r);padding:16px 20px;box-shadow:var(--sh)}
+.entry .lbl{font-size:12.5px;font-weight:700;letter-spacing:1.2px;color:var(--pri);margin-bottom:7px}
+.entry .cnt{font-size:13.5px;color:var(--muted);margin-top:11px}
+.entry .cnt code{font-size:12.5px;white-space:normal}
+.jump{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.jump a{flex:1 1 260px;display:block;text-decoration:none;color:inherit;background:#fff;
+        border:1px solid var(--line2);border-radius:var(--r);padding:18px 20px;
+        box-shadow:var(--sh);transition:.16s}
+.jump a:hover{border-color:var(--pri);box-shadow:var(--sh2);transform:translateY(-2px)}
+.jump .ic{font-size:26px;line-height:1}
+.jump b{display:block;font-size:17px;margin:8px 0 3px;color:var(--pri)}
+.jump span{font-size:14.5px;color:var(--muted);line-height:1.65;display:block}
+
+/* ── 固定導覽 ───────────────────────── */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;align-items:center;height:54px;overflow-x:auto}
+nav a{font-size:14px;color:var(--muted);text-decoration:none;padding:7px 12px;
+      border-radius:7px;white-space:nowrap;transition:.13s}
+nav a:hover{background:var(--alt);color:var(--fg)}
+nav a.on{background:var(--pri-bg);color:var(--pri-d);font-weight:600}
+nav .sep{width:1px;height:22px;background:var(--line2);margin:0 8px;flex:none}
+
+/* ── 區段 ───────────────────────────── */
+.part{border-top:1px solid var(--line);background:var(--alt)}
+.part .wrap{padding:34px 26px}
+.part .tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:1.4px;
+           color:var(--pri);background:var(--pri-bg);border:1px solid var(--pri-line);
+           padding:4px 11px;border-radius:20px}
+.part h2{font-size:27px;margin:14px 0 6px;letter-spacing:-.3px}
+.part p{margin:0;color:var(--muted);font-size:16px;max-width:900px}
+section{padding:8px 0 4px}
+h3{font-size:21px;margin:44px 0 12px;padding-bottom:9px;border-bottom:2px solid var(--line);
+   scroll-margin-top:74px}
+h3 .num{color:var(--faint);font-weight:400;margin-right:10px;font-size:18px}
+h4{font-size:17px;margin:30px 0 10px;color:var(--pri-d)}
+p{margin:12px 0}
+p.intro{color:var(--muted);font-size:15.5px;max-width:940px}
+
+/* ── 步驟 ───────────────────────────── */
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:11px 0 11px 50px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:13px;width:32px;height:32px;
+  border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-weight:600;font-size:15px;box-shadow:var(--sh)}
+
+/* ── 圖 ─────────────────────────────── */
+.fig{margin:18px 0 34px}
+.figcap{font-size:17.5px;font-weight:600;margin:0 0 5px;display:flex;gap:11px;align-items:baseline;flex-wrap:wrap}
+.figcap .n{font-size:12.5px;font-weight:700;letter-spacing:1.2px;color:var(--pri);
+           background:var(--pri-bg);border:1px solid var(--pri-line);padding:3px 10px;border-radius:20px}
+.plate{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+       box-shadow:var(--sh);overflow-x:auto}
+.plate svg{width:100%;min-width:1040px;display:block}
+
+/* ── 提示框 ─────────────────────────── */
+.box{border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:18px 0;
+     background:#fff;box-shadow:var(--sh)}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.box.warn{border-color:var(--warn-line);background:var(--warn-bg);box-shadow:none}
+.box.ok{border-color:var(--ok-line);background:var(--ok-bg);box-shadow:none}
+.box.plain{background:var(--alt);box-shadow:none}
+.box h4{margin-top:0}
+.box.warn h4{color:var(--warn)}
+.box.ok h4{color:var(--ok)}
+
+/* ── 表格 ───────────────────────────── */
+.tw{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--sh);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--alt);font-weight:600;white-space:nowrap;font-size:14px;color:var(--muted);
+   letter-spacing:.2px}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fbfcfd}
+td.nw{white-space:nowrap}
+td.k{font-weight:600;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.3px;padding:2px 9px;
+      border-radius:20px;white-space:nowrap}
+.pill.a{color:var(--pri-d);background:var(--pri-bg);border:1px solid var(--pri-line)}
+.pill.b{color:#7a3ea8;background:#f5eefd;border:1px solid #ddc6f2}
+.pill.both{color:var(--muted);background:var(--alt);border:1px solid var(--line2)}
+.pill.soft{color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line)}
+.pill.stop{color:var(--bad);background:var(--bad-bg);border:1px solid var(--bad-line)}
+.req{color:var(--bad);font-weight:600;font-size:13px}
+.opt{color:var(--faint);font-size:13px}
+
+/* ── 程式碼區塊 + 複製 ──────────────── */
+.codebox{position:relative;margin:14px 0 20px}
+.codebox>.hd{display:flex;align-items:center;gap:10px;background:var(--alt);
+   border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;padding:8px 14px;
+   font-size:13.5px;color:var(--muted)}
+.codebox>.hd b{color:var(--fg);font-size:14px}
+.codebox>.hd .sp{flex:1}
+.codebox pre{border-radius:0 0 var(--r) var(--r)}
+button.cp{border:1px solid var(--line2);background:#fff;border-radius:7px;cursor:pointer;
+          padding:4px 13px;font:inherit;font-size:13px;white-space:nowrap;transition:.13s;color:var(--muted)}
+button.cp:hover{background:var(--pri-bg);border-color:var(--pri);color:var(--pri-d)}
+button.cp.done{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.urlrow{display:flex;gap:9px;align-items:stretch}
+.urlrow code{flex:1;background:var(--code);border:1px solid var(--line);border-radius:7px;
+             padding:9px 11px;overflow-x:auto;display:block;font-size:13px;white-space:nowrap;
+             font-weight:600;color:var(--fg)}
+.note{font-size:13.8px;color:var(--muted);margin:13px 0 0;line-height:1.75}
+.note b{color:var(--warn)}
+
+/* ── 卡片 ───────────────────────────── */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin:18px 0 6px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:#fff;
+      box-shadow:var(--sh);transition:.16s}
+.card:hover{border-color:var(--pri-line);box-shadow:var(--sh2)}
+.card h4{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding-bottom:11px;
+         border-bottom:1px solid var(--line);font-size:16.5px;color:var(--fg)}
+.card h4 .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.dot.ok{background:var(--ok)}.dot.pri{background:var(--pri)}.dot.warn{background:#d99400}
+.card ul{margin:0;padding-left:20px;color:var(--muted);font-size:14.5px;line-height:1.75}
+.card li{margin:7px 0}
+.card li code{font-size:12.5px}
+/* 問題導向卡片（PART 1 給查資料的人） */
+.qcard .q{font-weight:600;font-size:16.5px;margin:0 0 7px;line-height:1.55}
+.qcard .d{color:var(--muted);font-size:14.5px;margin:0 0 14px;line-height:1.72}
+.qcard .go{display:inline-block;background:var(--pri);color:#fff;text-decoration:none;
+           padding:8px 17px;border-radius:7px;font-size:14.5px;font-weight:500}
+.qcard .go:hover{background:var(--pri-d)}
+
+/* ── 端點區塊（API 文件用） ─────────── */
+.ep{border:1px solid var(--line);border-radius:var(--r);margin:16px 0;overflow:hidden;
+    background:#fff;box-shadow:var(--sh);scroll-margin-top:74px}
+.ep>header{background:var(--alt);padding:12px 18px;border-bottom:1px solid var(--line);
+           display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.ep>header b{font-size:15.5px;font-family:"Cascadia Mono",Consolas,monospace;color:var(--pri-d)}
+.ep>header span{color:var(--muted);font-size:14px}
+.ep .body{padding:14px 18px 18px}
+.ep .tw{margin:0 0 14px;box-shadow:none}
+
+/* ── 問答 ───────────────────────────── */
+.qa{border-bottom:1px solid var(--line);padding:18px 0}
+.qa:last-child{border-bottom:0}
+.qa .q{font-weight:600;margin:0 0 6px;font-size:16.5px}
+.qa .a{margin:0;color:#2c333c}
+
+ul.tight{margin:12px 0;padding-left:22px;color:var(--muted)}
+ul.tight li{margin:7px 0}
+ul.tight b{color:var(--fg)}
+footer{border-top:1px solid var(--line);margin-top:60px;background:var(--alt)}
+footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
+             justify-content:space-between;gap:12px;flex-wrap:wrap}
+#top{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;
+     background:#fff;border:1px solid var(--line2);box-shadow:var(--sh2);cursor:pointer;
+     display:none;align-items:center;justify-content:center;font-size:19px;color:var(--muted)}
+#top:hover{color:var(--pri);border-color:var(--pri)}
+
+/* ── SVG 內文字（diagram-design 產的圖，字型改系統字） ── */
+.t-name { font: 600 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #2d3142; }
+.t-sub  { font: 400 9px 'Cascadia Mono',Consolas,monospace; fill: #4f5d75; }
+.t-subc { font: 400 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #4f5d75; }
+.t-tag  { font: 400 7px 'Cascadia Mono',Consolas,monospace; letter-spacing: 0.08em; }
+.t-lbl  { font: 400 8px 'Cascadia Mono',Consolas,monospace; letter-spacing: 0.06em; fill: #7a8399; }
+.t-lblc { font: 400 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #7a8399; }
+.t-zonec{ font: 500 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #4f5d75; }
+.t-leg  { font: 400 9px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #4f5d75; }
+.t-legh { font: 500 8px 'Cascadia Mono',Consolas,monospace; letter-spacing: 0.14em; fill: #4f5d75; }
+.t-field{ font: 400 9px 'Cascadia Mono',Consolas,monospace; fill: #4f5d75; }
+
+@media (max-width:820px){
+  .cards{grid-template-columns:1fr}
+  .hero h1{font-size:27px}.part h2{font-size:22px}
+}
+@media print{
+  nav,#top,.jump,button.cp{display:none}
+  body{font-size:10.5pt}
+  .card,.box,.tw,.fig,.codebox,.ep{box-shadow:none;break-inside:avoid}
+  .plate svg{min-width:0}
+  .hero{background:none}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">操作手冊 · 聲揚官網上線 · 2026-12-10</span>
+    <h1>聲揚聯合治療所官網 — 上線操作手冊</h1>
+    <p class="lead">把已完成的新官網（B 版）換上正式網址 <code>www.soundyoung.com.tw</code>。網站放 Cloudflare Pages 免費代管，<b>每年只付網域費</b>。<b>最容易卡住的不是技術，而是網域現在登記在誰名下</b>：如果登記在舊業者名下，要先在合約裡談好移轉，否則換不了網址。</p>
+    <div class="jump">
+      <a href="#p1"><div class="ic">🚀</div><b>我要上線</b><span>五個步驟、費用表、要先確認的事。</span></a>
+      <a href="#p2"><div class="ic">🔧</div><b>每一步怎麼做</b><span>網域移轉、Cloudflare Pages、301 轉址、GA4。</span></a>
+      <a href="#s-qa"><div class="ic">🛑</div><b>出了什麼事</b><span>常見狀況，以及還沒決定的事。</span></a>
+    </div>
+    <div class="entry">
+      <div class="lbl">新網站預覽（GitHub Pages，現在就能看）</div>
+      <div class="urlrow">
+        <code id="preview">https://bartester1.github.io/soundyoung-website/soundyoung-b/</code>
+        <button class="cp" data-sel="#preview">複製</button>
+      </div>
+      <div class="cnt">原始檔 <code>D:\soundyoung-sites\soundyoung-b\</code>（16 頁 + <code>404.html</code>）　·　repo <code>bartester1/soundyoung-website</code>（Public）　·　舊站目前仍在線（Apache）</div>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#p1" data-s="p1">🚀 上線</a>
+    <a href="#s-steps" data-s="s-steps">五步驟</a>
+    <a href="#s-cards" data-s="s-cards">我想知道…</a>
+    <a href="#s-cost" data-s="s-cost">費用</a>
+    <span class="sep"></span>
+    <a href="#p2" data-s="p2">🔧 操作</a>
+    <a href="#s-domain" data-s="s-domain">網域移轉</a>
+    <a href="#s-cf" data-s="s-cf">Cloudflare Pages</a>
+    <a href="#s-301" data-s="s-301">301 轉址</a>
+    <a href="#s-rename" data-s="s-rename">換網域</a>
+    <a href="#s-ga4" data-s="s-ga4">GA4</a>
+    <a href="#s-cut" data-s="s-cut">切換順序</a>
+    <a href="#s-qa" data-s="s-qa">常見狀況</a>
+  </div>
+</nav>
+
+<div class="part" id="p1">
+  <div class="wrap">
+    <span class="tag">PART 1</span>
+    <h2>給執行上線的人</h2>
+    <p>先看五步驟跟費用，確認網域歸屬後再照 PART 2 逐節操作。</p>
+  </div>
+</div>
+
+<div class="wrap">
+<section>
+
+<h3 id="s-steps"><span class="num">1</span>五步驟</h3>
+<ol class="steps">
+  <li><b>確認網域登記人</b> —— 治療所名下就直接移轉；在業者名下，要在解約前請業者改成治療所（第 4 節）。</li>
+  <li><b>上傳到 Cloudflare Pages</b> —— 先拿到 <code>xxx.pages.dev</code> 測試網址，全站點過一遍（第 5 節）。</li>
+  <li><b>放入 301 轉址檔</b> —— 舊站 13 個網址改了檔名，靠 <code>_redirects</code> 導到新頁（第 6 節）。</li>
+  <li><b>網域 DNS 指向 Cloudflare</b> —— 加入自訂網域後 SSL 會自動發；確認新站能開、轉址正常，才跟業者解約（第 9 節）。</li>
+  <li><b>GA4 設定關鍵事件</b> —— 把電話、LINE 點擊設成關鍵事件（第 8 節）。</li>
+</ol>
+<div class="box ok">
+  <h4>網址不變，就不用改程式</h4>
+  <p style="margin:0">B 版裡的 canonical、og、JSON-LD、sitemap、robots 本來就寫 <code>https://www.soundyoung.com.tw</code>。沿用這個網域的話，檔案直接上傳即可；<b>只有改用新網域</b>才需要跑第 7 節的取代指令。</p>
+</div>
+
+<h3 id="s-cards"><span class="num">2</span>我想知道…</h3>
+<div class="cards">
+  <div class="card qcard">
+    <p class="q">新網站長什麼樣子？</p>
+    <p class="d">B 版預覽，和上線後的內容相同。可以直接傳給治療所確認。</p>
+    <a class="go" href="https://bartester1.github.io/soundyoung-website/soundyoung-b/" target="_blank">開預覽</a>
+    <p class="note">這是 GitHub Pages 的公開網址，<b>任何人都能看到</b>。</p>
+  </div>
+  <div class="card qcard">
+    <p class="q">網域現在登記在誰名下？</p>
+    <p class="d">到 TWNIC 網站用 WHOIS 查 <code>soundyoung.com.tw</code>，看「註冊人」欄位。</p>
+    <a class="go" href="https://www.twnic.tw/" target="_blank">TWNIC</a>
+    <p class="note">如果 WHOIS 有遮蔽個資，就直接問舊業者「網域註冊人是誰、在哪家註冊商」。</p>
+  </div>
+  <div class="card qcard">
+    <p class="q">Cloudflare 後台在哪？</p>
+    <p class="d">註冊帳號後，網站在 Workers &amp; Pages，網域在 Domain Registration。</p>
+    <a class="go" href="https://dash.cloudflare.com" target="_blank">Cloudflare</a>
+    <p class="note">帳號建議用治療所的信箱 <code>soundyoung351@gmail.com</code> 註冊，日後交接不用轉移帳號。</p>
+  </div>
+  <div class="card qcard">
+    <p class="q">GA4 要在哪裡設定？</p>
+    <p class="d">沿用治療所既有的 property <code>G-Y2758WWD33</code>（和舊站同一組），換站後資料連續。</p>
+    <a class="go" href="https://analytics.google.com" target="_blank">Google Analytics</a>
+    <p class="note">要用有這個 property 管理權限的 Google 帳號登入。</p>
+  </div>
+</div>
+
+<h3 id="s-cost"><span class="num">3</span>費用</h3>
+<p class="intro">網站代管、SSL、GA4 都免費，<b>每年要付的只有網域費</b>。價格是 2026-12-10 查到的，下單前以註冊商頁面為準。</p>
+<div class="tw"><table>
+  <thead><tr><th style="width:24%">項目</th><th style="width:22%">費用</th><th>依據 / 條件</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Cloudflare Pages 代管</td><td><b>0 元</b></td><td>Free 方案：流量不限、每專案 100 個自訂網域、20,000 個檔案（B 版約 60 個檔）、每月 500 次建置（官方 limits 頁，2026-09 版）</td></tr>
+  <tr><td class="k">SSL 憑證</td><td>0 元</td><td>加入自訂網域後自動發、自動續期</td></tr>
+  <tr><td class="k">GA4</td><td>0 元</td><td>沿用既有 property</td></tr>
+  <tr><td class="k"><code>.com.tw</code> 網域（續用原網址）</td><td>約 NT$600～800／年</td><td><b>未查到 <code>.com.tw</code> 的確切價格</b>（各註冊商不同）。參考：Gandi 的 <code>.tw</code> 移轉 NT$604、續約 NT$744／年（含稅）</td></tr>
+  <tr><td class="k"><code>.com</code> 網域（改用新網址）</td><td>約 US$10.46／年</td><td>Cloudflare Registrar 照成本價、續約同價；這是第三方 2026 年的報價，官方頁沒有列數字</td></tr>
+  <tr><td class="k">GitHub Pages（替代方案）</td><td>0 元</td><td>repo 要 Public；<b>不能做 301</b>，所以不採用</td></tr>
+  </tbody>
+</table></div>
+<p class="note">合計：續用 <code>.com.tw</code> 約 NT$600～800／年；改用 <code>.com</code> 約 NT$350／年，但舊網址的搜尋排名與舊連結要靠 301 承接，前提是舊網域還在手上。</p>
+
+</section>
+</div>
+
+<div class="part" id="p2">
+  <div class="wrap">
+    <span class="tag">PART 2</span>
+    <h2>每一步怎麼做</h2>
+    <p>依第 1 節的順序。第三方後台的畫面這次沒有實際打開看過，<b>按鈕名稱是憑記憶寫的</b>；跟畫面不一樣時，以畫面為準。</p>
+  </div>
+</div>
+
+<div class="wrap">
+<section>
+
+<h3 id="s-domain"><span class="num">4</span>網域移轉</h3>
+<p class="intro">依照網域登記在誰名下決定做法。<code>.com.tw</code> 歸 TWNIC 管，移轉是從一家台灣註冊商轉到另一家；Cloudflare Registrar 不賣 <code>.com.tw</code>，所以 DNS 指到 Cloudflare，網域本身留在台灣的註冊商。</p>
+<div class="tw"><table>
+  <thead><tr><th style="width:22%">情況</th><th style="width:40%">做法</th><th>為什麼</th></tr></thead>
+  <tbody>
+  <tr><td><span class="pill both">治療所名下</span></td><td>向舊註冊商索取<b>移轉授權碼</b>，到新註冊商提出移轉，再用 email 確認</td><td>網域本來就是治療所的，業者只是代管</td></tr>
+  <tr><td><span class="pill stop">業者名下</span></td><td>解約前請業者把<b>註冊人變更為治療所</b>，寫進解約條件，再照上一列移轉</td><td>註冊人才有權移轉；解約後再要很難</td></tr>
+  <tr><td><span class="pill soft">只改 DNS</span></td><td>網域留在原註冊商，只把 DNS（或 NS）改成指向 Cloudflare</td><td>不想搬註冊商時最省事，但要有後台帳號</td></tr>
+  <tr><td><span class="pill a">改用新網域</span></td><td>在 Cloudflare 買 <code>.com</code>，再跑第 7 節的取代指令</td><td>舊網域拿不回來時的退路；舊網址的排名會歸零</td></tr>
+  </tbody>
+</table></div>
+<div class="box warn">
+  <h4>移轉前要確認</h4>
+  <ul class="tight" style="margin-bottom:0">
+    <li><b>註冊滿 60 天、90 天內不會到期</b>：這是 Gandi 列的條件，各註冊商可能不同。</li>
+    <li><b><code>.com.tw</code> 限有登記的公司或商號使用</b>：治療所用醫療機構身分能不能續用，要問註冊商（未查證）。</li>
+    <li>到期後只停用，30 天內還能續約；<b>別讓它在交接期間過期</b>。</li>
+  </ul>
+</div>
+
+<h3 id="s-cf"><span class="num">5</span>Cloudflare Pages 部署</h3>
+<div class="box plain">
+  <h4>上傳步驟</h4>
+  <ol class="tight" style="padding-left:24px">
+    <li>到 <code>dash.cloudflare.com</code> 註冊帳號（用治療所信箱）。</li>
+    <li>Workers &amp; Pages → Create → Pages → <b>Upload assets</b>。</li>
+    <li>把 <code>D:\soundyoung-sites\soundyoung-b\</code> <b>裡面的檔案</b>（不是資料夾本身）連同第 6 節的 <code>_redirects</code> 一起拖進去；<code>index.html</code> 要在最上層，<code>404.html</code> 才會生效。</li>
+    <li>部署完成後會得到 <code>&lt;專案名&gt;.pages.dev</code>：16 頁都點過一遍，用手機也看一次。</li>
+    <li>Pages 專案 → Custom domains → 加入 <code>www.soundyoung.com.tw</code>（以及沒有 www 的根網域），照畫面指示設 CNAME；SSL 自動發。</li>
+  </ol>
+</div>
+<div class="tw"><table>
+  <thead><tr><th style="width:24%">日後維護</th><th>做法</th></tr></thead>
+  <tbody>
+  <tr><td class="k">改某一頁</td><td>編輯對應的 <code>.html</code>（全站樣式在 <code>assets/style.css</code>），再重新上傳整個資料夾</td></tr>
+  <tr><td class="k">新增文章</td><td>複製 <code>article-5.html</code> 改成 <code>article-6.html</code>，在 <code>articles.html</code> 加卡片、<code>sitemap.xml</code> 加一行</td></tr>
+  <tr><td class="k">換照片</td><td>放進 <code>assets/img/</code>，長邊縮到 1000px 以內，再改 <code>&lt;img src&gt;</code></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="s-301"><span class="num">6</span>301 轉址</h3>
+<p class="intro">舊站有 13 個網址在新版改了檔名。不轉址的話，Google 排名、FB 貼文和別人網站上的連結會變 404。<b>README 原本只列 9 條</b>；2026-12-10 逐頁比對舊站標題後，補了 <code>content-3</code>、<code>content-2</code>、<code>pics-show-1</code>、<code>pics-show-2</code> 四條。</p>
+<div class="tw"><table>
+  <thead><tr><th style="width:22%">舊網址</th><th style="width:20%">新網址</th><th>依據（舊站頁面標題）</th></tr></thead>
+  <tbody>
+  <tr><td><code>/yuyanz.html</code></td><td><code>/speech.html</code></td><td>語言治療</td></tr>
+  <tr><td><code>/zhinengz.html</code></td><td><code>/ot.html</code></td><td>職能治療</td></tr>
+  <tr><td><code>/pics-list-1.html</code></td><td><code>/environment.html</code></td><td>環境介紹</td></tr>
+  <tr><td><code>/pics-show-1.html</code></td><td><code>/environment.html</code></td><td>環境照片：聲揚聯合治療所（新增）</td></tr>
+  <tr><td><code>/pics-show-2.html</code></td><td><code>/environment.html</code></td><td>環境照片：聲禾語言治療所（新增）</td></tr>
+  <tr><td><code>/contents-1.html</code></td><td><code>/articles.html</code></td><td>文章列表</td></tr>
+  <tr><td><code>/contents-2.html</code></td><td><code>/news.html</code></td><td>公告列表（README 的對照）</td></tr>
+  <tr><td><code>/content-2.html</code></td><td><code>/news.html</code></td><td>《我們進化囉》公告內頁（新增）</td></tr>
+  <tr><td><code>/content-10.html</code></td><td><code>/article-1.html</code></td><td>孩子說話發音不清楚怎麼辦？</td></tr>
+  <tr><td><code>/content-9.html</code></td><td><code>/article-2.html</code></td><td>學齡兒童 X 語言治療</td></tr>
+  <tr><td><code>/content-8.html</code></td><td><code>/article-3.html</code></td><td>職能治療：幫助孩子快樂成長</td></tr>
+  <tr><td><code>/content-4.html</code></td><td><code>/article-4.html</code></td><td>小朋友口語很少…總是很省話該怎麼辦？</td></tr>
+  <tr><td><code>/content-3.html</code></td><td><code>/article-5.html</code></td><td>嗓音治療也是語言治療師的服務範圍唷！（新增）</td></tr>
+  </tbody>
+</table></div>
+<p>在上傳資料夾的最上層放一個檔名為 <code>_redirects</code> 的純文字檔（沒有副檔名），內容如下：</p>
+<div class="codebox">
+  <div class="hd"><b>_redirects</b><span>Cloudflare Pages 轉址檔，一行一條：舊 新 狀態碼</span><span class="sp"></span><button class="cp" data-pre="1">複製</button></div>
+<pre>/yuyanz.html       /speech.html       301
+/zhinengz.html     /ot.html           301
+/pics-list-1.html  /environment.html  301
+/pics-show-1.html  /environment.html  301
+/pics-show-2.html  /environment.html  301
+/contents-1.html   /articles.html     301
+/contents-2.html   /news.html         301
+/content-2.html    /news.html         301
+/content-10.html   /article-1.html    301
+/content-9.html    /article-2.html    301
+/content-8.html    /article-3.html    301
+/content-4.html    /article-4.html    301
+/content-3.html    /article-5.html    301</pre>
+</div>
+<div class="box warn">
+  <h4>驗證時要注意</h4>
+  <ul class="tight" style="margin-bottom:0">
+    <li><b>舊站不管什麼網址都回 HTTP 200</b>（實測一個不存在的網址也回 200），所以不能用狀態碼判斷舊站有哪些頁；上表是用頁面標題逐頁核對的。</li>
+    <li><code>_redirects</code> 在 Cloudflare 上還沒實測：上傳後在 <code>pages.dev</code> 網址開 <code>/yuyanz.html</code>，<b>確認有跳到語言治療頁</b>。</li>
+    <li>舊站其他網址（<code>index</code>、<code>team</code>、<code>cooperate</code>、<code>course</code>、<code>contact</code>）新版檔名相同，不需要轉址。</li>
+  </ul>
+</div>
+
+<h3 id="s-rename"><span class="num">7</span>換網域（只有改用新網址時才做）</h3>
+<p class="intro">網域字串出現在 canonical、og、JSON-LD、<code>sitemap.xml</code>、<code>robots.txt</code>，共 116 處、寫法完全一致，一次取代就好。這段指令在副本上實跑過：116 處全部替換、剩 0 處，存成 UTF-8 無 BOM，中文沒有亂碼（2026-12-10）。</p>
+<div class="codebox">
+  <div class="hd"><b>PowerShell 5.1</b><span>把 &lt;新網域&gt; 換成實際網址再執行</span><span class="sp"></span><button class="cp" data-pre="1">複製</button></div>
+<pre>$old = 'https://www.soundyoung.com.tw'
+$new = 'https://<b>&lt;新網域&gt;</b>'
+Get-ChildItem D:\soundyoung-sites\soundyoung-b -Recurse -Include *.html,*.xml,*.txt | ForEach-Object {
+  $t = [IO.File]::ReadAllText($_.FullName)
+  if ($t.Contains($old)) {
+    [IO.File]::WriteAllText($_.FullName, $t.Replace($old, $new), (New-Object Text.UTF8Encoding $false))
+  }
+}</pre>
+</div>
+<p class="note"><b>不要用 <code>Set-Content</code></b>：PowerShell 5.1 預設存成 ANSI，中文會壞掉。</p>
+
+<h3 id="s-ga4"><span class="num">8</span>GA4 關鍵事件</h3>
+<p class="intro">頁面瀏覽不用設定就會記錄。另外有兩個自訂事件要在後台標成「關鍵事件」，才會出現在轉換報表，用來看網站實際帶來多少聯絡。</p>
+<div class="tw"><table>
+  <thead><tr><th style="width:20%">事件</th><th style="width:28%">什麼時候觸發</th><th style="width:22%">參數</th><th>為什麼要設成關鍵事件</th></tr></thead>
+  <tbody>
+  <tr><td><code>contact_phone</code></td><td>點任何 <code>tel:</code> 連結</td><td><code>link_url</code>、<code>page_path</code></td><td>治療所只接電話與 LINE 預約，這兩個事件就是轉換</td></tr>
+  <tr><td><code>contact_line</code></td><td>點任何 line.me 連結</td><td><code>link_url</code>、<code>page_path</code></td><td>同上；<code>page_path</code> 可以看出是哪一頁帶來的</td></tr>
+  </tbody>
+</table></div>
+<div class="box plain">
+  <h4>設定方式（憑記憶、未驗證）</h4>
+  <ol class="tight" style="padding-left:24px">
+    <li>新站上線後，自己用手機點一次電話和 LINE，讓事件先送進 GA4。</li>
+    <li>GA4 → 管理 → 資料顯示 → 事件，<b>事件可能要等最多 24 小時才會出現在清單裡</b>。</li>
+    <li>找到 <code>contact_phone</code>、<code>contact_line</code>，把「標示為關鍵事件」打開。</li>
+  </ol>
+  <p class="note" style="margin-bottom:0">沒看到這個開關或選單的話，貼截圖確認。</p>
+</div>
+
+<h3 id="s-cut"><span class="num">9</span>切換順序</h3>
+<div class="box plain">
+  <h4>依序執行，每一步都確認過再做下一步</h4>
+  <ol class="tight" style="padding-left:24px">
+    <li>確認網域歸屬，取得移轉授權碼或 DNS 管理權（第 4 節）。</li>
+    <li>上傳到 Cloudflare Pages，在 <code>pages.dev</code> 網址上檢查全部頁面和 <code>_redirects</code>（第 5、6 節）。</li>
+    <li>DNS 指向 Cloudflare、加入自訂網域，等 SSL 發好。</li>
+    <li>用正式網址開首頁、一篇文章、一個舊網址，確認都正常。</li>
+    <li><b>最後才跟業者解約</b>；這樣即使中途出問題，舊站還在。</li>
+    <li>GA4 設定關鍵事件（第 8 節）。</li>
+  </ol>
+</div>
+
+<h3 id="s-qa"><span class="num">10</span>常見狀況與待決</h3>
+<div class="qa"><p class="q">改了 DNS，網址還是顯示舊站？</p><p class="a">DNS 生效需要時間（幾分鐘到幾小時，看舊紀錄的 TTL）。換手機網路或用無痕視窗試，不要急著改回去。</p></div>
+<div class="qa"><p class="q">打開是「不安全」或憑證錯誤？</p><p class="a">自訂網域剛加入時，SSL 還在發。到 Pages → Custom domains 看狀態是否為 Active。</p></div>
+<div class="qa"><p class="q">舊網址打開是 404？</p><p class="a">檢查 <code>_redirects</code> 是否放在上傳資料夾的最上層、檔名有沒有被加上 <code>.txt</code>；不在第 6 節表格裡的舊網址，要再補一行。</p></div>
+<div class="qa"><p class="q">GA4 沒有資料？</p><p class="a">新站已經內嵌 <code>G-Y2758WWD33</code>，不用另外設定。即時報表看得到自己的瀏覽，就表示有在記錄；關鍵事件要等事件出現在清單後才能打開。</p></div>
+
+<div class="cards">
+  <div class="card">
+    <h4><span class="dot ok"></span>已驗證（2026-12-10）</h4>
+    <ul>
+      <li>B 版預覽網址 HTTP 200，標題正確</li>
+      <li>13 條轉址的對應：逐頁比對舊站標題</li>
+      <li>第 7 節的取代指令：在副本上跑過，116 → 0</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4><span class="dot pri"></span>給舊業者的一句話</h4>
+    <ul>
+      <li>請在合約到期前，把 <code>soundyoung.com.tw</code> 的註冊人變更為聲揚聯合治療所，並提供移轉授權碼與 DNS 管理權限。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4><span class="dot warn"></span>還沒決定</h4>
+    <ul>
+      <li>舊業者合約什麼時候到期</li>
+      <li>網域註冊人是誰（治療所還是業者）</li>
+      <li>沿用 <code>.com.tw</code> 還是改用新網域</li>
+      <li>網域移轉到哪家註冊商</li>
+    </ul>
+  </div>
+</div>
+
+</section>
+</div>
+
+<footer><div class="wrap">
+  <span>聲揚官網上線操作手冊 · 10 節</span>
+  <span>2026-12-10 · Allen Chang</span>
+</div></footer>
+
+<div id="top" title="回到最上面">↑</div>
+
+<script>
+/* 複製鈕：data-sel 複製指定元素文字；data-pre 複製同一個 .codebox 裡的 pre */
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button.cp"); if (!b) return;
+  let t = "";
+  if (b.dataset.sel) t = document.querySelector(b.dataset.sel).textContent;
+  else if (b.dataset.pre) t = b.closest(".codebox").querySelector("pre").innerText;
+  if (!t) return;
+  const done = () => { b.textContent="已複製"; b.classList.add("done");
+                       setTimeout(()=>{b.textContent="複製";b.classList.remove("done");},1400); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fb); else fb();
+  function fb(){
+    const ta=document.createElement("textarea");
+    ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(_){ b.textContent="請手動複製"; }
+    document.body.removeChild(ta);
+  }
+});
+/* 導覽高亮 + 回到頂端 */
+const navLinks = [...document.querySelectorAll("nav a")];
+const targets  = navLinks.map(a => document.getElementById(a.dataset.s)).filter(Boolean);
+const topBtn   = document.getElementById("top");
+function onScroll(){
+  const y = window.scrollY + 90;
+  let cur = null;
+  for (const t of targets) if (t.offsetTop <= y) cur = t.id;
+  navLinks.forEach(a => a.classList.toggle("on", a.dataset.s === cur));
+  topBtn.style.display = window.scrollY > 700 ? "flex" : "none";
+}
+window.addEventListener("scroll", onScroll, {passive:true});
+onScroll();
+topBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+</script>
+</body>
+</html>
