@@ -375,7 +375,7 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
     <li>Workers &amp; Pages → Create → Pages → <b>Upload assets</b>。</li>
     <li>把 <code>D:\soundyoung-sites\soundyoung-b\</code> <b>裡面的檔案</b>（不是資料夾本身）連同第 6 節的 <code>_redirects</code> 一起拖進去；<code>index.html</code> 要在最上層，<code>404.html</code> 才會生效。</li>
     <li>部署完成後會得到 <code>&lt;專案名&gt;.pages.dev</code>：16 頁都點過一遍，用手機也看一次。</li>
-    <li>Pages 專案 → Custom domains → 加入 <code>www.soundyoung.com.tw</code>（以及沒有 www 的根網域），照畫面指示設 CNAME；SSL 自動發。</li>
+    <li>Pages 專案 → Custom domains → 加入 <code>www.soundyoung.com.tw</code>（以及沒有 www 的根網域），照畫面指示設 CNAME；SSL 自動發。<b>根網域 <code>soundyoung.com.tw</code> 要設 301 轉到 <code>www</code></b>：GA4 只在 <code>www.soundyoung.com.tw</code> 記錄，從根網域進來的瀏覽不會記到。</li>
   </ol>
 </div>
 <div class="tw"><table>
@@ -488,7 +488,7 @@ Get-ChildItem D:\soundyoung-sites\soundyoung-b -Recurse -Include *.html,*.xml,*.
 <div class="qa"><p class="q">改了 DNS，網址還是顯示舊站？</p><p class="a">DNS 生效需要時間（幾分鐘到幾小時，看舊紀錄的 TTL）。換手機網路或用無痕視窗試，不要急著改回去。</p></div>
 <div class="qa"><p class="q">打開是「不安全」或憑證錯誤？</p><p class="a">自訂網域剛加入時，SSL 還在發。到 Pages → Custom domains 看狀態是否為 Active。</p></div>
 <div class="qa"><p class="q">舊網址打開是 404？</p><p class="a">檢查 <code>_redirects</code> 是否放在上傳資料夾的最上層、檔名有沒有被加上 <code>.txt</code>；不在第 6 節表格裡的舊網址，要再補一行。</p></div>
-<div class="qa"><p class="q">GA4 沒有資料？</p><p class="a">新站已經內嵌 <code>G-Y2758WWD33</code>，不用另外設定。即時報表看得到自己的瀏覽，就表示有在記錄；關鍵事件要等事件出現在清單後才能打開。</p></div>
+<div class="qa"><p class="q">GA4 沒有資料？</p><p class="a">新站已經內嵌 <code>G-Y2758WWD33</code>，不用另外設定；<b>只有 <code>www.soundyoung.com.tw</code> 會記錄</b>，<code>pages.dev</code>、github.io 預覽網址都不會送資料。即時報表看得到自己的瀏覽，就表示有在記錄；關鍵事件要等事件出現在清單後才能打開。</p></div>
 
 <div class="cards">
   <div class="card">
