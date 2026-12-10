@@ -88,7 +88,27 @@ grep -rl "https://www.soundyoung.com.tw" soundyoung-b/ | xargs sed -i "s|https:/
 
 ### 若要取代現行正式站
 
-舊站有 9 個網址在 B 版改了檔名（`pics-list-1`→`environment`、`contents-1`→`articles`、`contents-2`→`news`、`yuyanz`→`speech`、`zhinengz`→`ot`、`content-4/8/9/10`→`article-N`），需要 301 轉址。GitHub Pages 發不了 301，建議走 Cloudflare Pages 或在前面掛 Cloudflare。
+舊站有 13 個網址在 B 版改了檔名，需要 301 轉址（2026-12-10 逐頁比對舊站頁面標題核對；舊站對不存在的網址也回 HTTP 200，不能用狀態碼判斷）。GitHub Pages 發不了 301，建議走 Cloudflare Pages 或在前面掛 Cloudflare。
+
+Cloudflare Pages：在上傳資料夾最上層放一個沒有副檔名的 `_redirects` 檔（未實測，上傳後用 `pages.dev` 網址開 `/yuyanz.html` 確認有跳轉）：
+
+```
+/yuyanz.html       /speech.html       301
+/zhinengz.html     /ot.html           301
+/pics-list-1.html  /environment.html  301
+/pics-show-1.html  /environment.html  301
+/pics-show-2.html  /environment.html  301
+/contents-1.html   /articles.html     301
+/contents-2.html   /news.html         301
+/content-2.html    /news.html         301
+/content-10.html   /article-1.html    301
+/content-9.html    /article-2.html    301
+/content-8.html    /article-3.html    301
+/content-4.html    /article-4.html    301
+/content-3.html    /article-5.html    301
+```
+
+舊站頁面對照：`pics-show-1`／`pics-show-2` 是兩個院區的環境照片，`content-2` 是《我們進化囉》公告；文章 `content-10/9/8/4/3` 依序對應 `article-1～5`。`index`、`team`、`cooperate`、`course`、`contact` 新舊檔名相同，不用轉址。
 
 ## 分析追蹤
 
