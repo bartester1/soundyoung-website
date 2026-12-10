@@ -434,11 +434,11 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
 </div>
 
 <h3 id="s-rename"><span class="num">7</span>換網域（只有改用新網址時才做）</h3>
-<p class="intro">網域字串出現在 canonical、og、JSON-LD、<code>sitemap.xml</code>、<code>robots.txt</code>，共 116 處、寫法完全一致，一次取代就好。這段指令在副本上實跑過：116 處全部替換、剩 0 處，存成 UTF-8 無 BOM，中文沒有亂碼（2026-12-10）。</p>
+<p class="intro">網域字串出現在 canonical、og、JSON-LD、<code>sitemap.xml</code>、<code>robots.txt</code>，共 116 處，另外 16 頁的 GA4 網域判斷 <code>location.hostname==='www.soundyoung.com.tw'</code> 也有，合計 132 處，寫法都是 <code>www.soundyoung.com.tw</code>，一次取代就好。<b>取代字串不能帶 <code>https://</code></b>，否則 GA4 判斷換不到，上線後 GA4 完全沒有資料。這段指令在副本上實跑過：132 處全部替換、舊網域剩 0 處、GA4 判斷 16 處都換成新網域，存成 UTF-8 無 BOM，中文沒有亂碼（2026-12-10）。</p>
 <div class="codebox">
   <div class="hd"><b>PowerShell 5.1</b><span>把 &lt;新網域&gt; 換成實際網址再執行</span><span class="sp"></span><button class="cp" data-pre="1">複製</button></div>
-<pre>$old = 'https://www.soundyoung.com.tw'
-$new = 'https://<b>&lt;新網域&gt;</b>'
+<pre>$old = 'www.soundyoung.com.tw'
+$new = '<b>&lt;新網域，例：www.example.com，不加 https://&gt;</b>'
 Get-ChildItem D:\soundyoung-sites\soundyoung-b -Recurse -Include *.html,*.xml,*.txt | ForEach-Object {
   $t = [IO.File]::ReadAllText($_.FullName)
   if ($t.Contains($old)) {
@@ -496,7 +496,7 @@ Get-ChildItem D:\soundyoung-sites\soundyoung-b -Recurse -Include *.html,*.xml,*.
     <ul>
       <li>B 版預覽網址 HTTP 200，標題正確</li>
       <li>13 條轉址的對應：逐頁比對舊站標題</li>
-      <li>第 7 節的取代指令：在副本上跑過，116 → 0</li>
+      <li>第 7 節的取代指令：在副本上跑過，舊網域 132 → 0，GA4 判斷 16 頁都換到新網域</li>
     </ul>
   </div>
   <div class="card">
