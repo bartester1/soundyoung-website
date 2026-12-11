@@ -7,7 +7,7 @@
 - 每一步都要等「通過條件」全部成立，才進下一步。失敗就停下來回報，不跳步。
 - 標「憑記憶、未驗證」的後台操作：畫面跟描述不一樣時，貼截圖給 Claude 確認，不要用猜的。
 
-本檔取代 `聲揚官網上線操作手冊.html` 第 4～9 節的上傳做法：原本是拖檔上傳，改成 Git 連動。手冊的費用表和背景說明仍然有效。
+本檔取代 `聲揚官網上線操作手冊.html` 第 5 節的上傳做法：手冊寫的是拖檔上傳，這裡改成 Git 連動。其餘流程與手冊第 1、4～9 節（只用新網域，2026-12-11 版）一致；手冊的費用表和背景說明仍然有效。
 
 ---
 
@@ -31,7 +31,8 @@ repo：`D:\soundyoung-sites`（GitHub `bartester1/soundyoung-website`，Public�
 ## 步驟
 
 ### 1. 👤 買主網域 `APEX`（Cloudflare Registrar）
-- 做法：Cloudflare 後台 → Domain Registration → Register Domains → 搜尋 `APEX` → 付款。註冊人填治療所，email 用治療所自己的信箱。
+- 買之前先確認 `APEX` 和 `ALT_DOMAIN` 都還沒被註冊，兩個要一起買（步驟 2）。
+- 做法：Cloudflare 後台 → Domain Registration → Register Domains → 搜尋 `APEX` → 付款。註冊人填治療所，email 用治療所自己的信箱；打開自動續約，付款方式用治療所的。
 - 驗證（🤖）：
   ```powershell
   Resolve-DnsName <APEX> -Type NS | Select-Object -ExpandProperty NameHost
@@ -39,7 +40,7 @@ repo：`D:\soundyoung-sites`（GitHub `bartester1/soundyoung-website`，Public�
 - 通過條件：NS 都是 `*.ns.cloudflare.com`。
 
 ### 2. 👤 買第二網域 `ALT_DOMAIN`（台灣註冊商）並把 NS 指到 Cloudflare
-- Cloudflare Registrar 不賣 `.tw`，要在台灣的註冊商買（例如 HiNet、Gandi）。**註冊人寫治療所**。
+- Cloudflare Registrar 不賣 `.tw`，要在台灣的註冊商買（例如 HiNet、Gandi）。**註冊人寫治療所**，打開自動續約。
 - Cloudflare 後台 → Add a domain → `ALT_DOMAIN` → Free 方案。記下畫面給的兩個 NS，回註冊商後台改成這兩個。（憑記憶、未驗證）
 - 驗證（🤖）：`Resolve-DnsName <ALT_DOMAIN> -Type NS`。TWNIC 的 NS 生效可能要幾小時，沒過就隔幾小時再驗。
 - 通過條件：NS 是 Cloudflare 給的那兩個；TWNIC WHOIS 的「單位」是治療所。
@@ -168,6 +169,9 @@ repo：`D:\soundyoung-sites`（GitHub `bartester1/soundyoung-website`，Public�
 - 🤖 先跑 V1 的 ga4 guard，確認 16 頁判斷的都是 `MAIN_HOST`；再跑 V5 確認 ID 是 `GA4_ID`。
 - 👤 用手機開正式網址，點一次電話、一次 LINE。GA4 → 即時，要看得到 `contact_phone`、`contact_line`。24 小時內到「事件」把這兩個標成關鍵事件。（憑記憶、未驗證）
 - 👤 Search Console：新增 `MAIN_HOST` 資源並提交 `sitemap.xml`。（憑記憶、未驗證）
+
+### 12. 👤 舊站最後才停
+- 新站穩定、「上線當天改網址清單」1～5 都改完，才讓舊業者的合約到期或解約。順序不能反：舊站先停，各平台上的舊連結會在改好前就打不開。
 
 ---
 
