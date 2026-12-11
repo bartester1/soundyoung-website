@@ -263,7 +263,7 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
     <a href="#s-ga4" data-s="s-ga4">GA4</a>
     <a href="#s-cut" data-s="s-cut">切換順序</a>
     <a href="#s-qa" data-s="s-qa">常見狀況</a>
-    <a href="#s-vendor" data-s="s-vendor">跟業者談網域</a>
+    <a href="#s-vendor" data-s="s-vendor">舊網域不買</a>
     <a href="#s-traffic" data-s="s-traffic">瀏覽量統計</a>
   </div>
 </nav>
@@ -493,8 +493,8 @@ Get-ChildItem D:\soundyoung-sites\soundyoung-b -Recurse -Include *.html,*.xml,*.
 <h3 id="s-qa"><span class="num">10</span>常見狀況與待決</h3>
 <div class="qa"><p class="q">改了 DNS，網址還是顯示舊站？</p><p class="a">DNS 生效需要時間（幾分鐘到幾小時，看舊紀錄的 TTL）。換手機網路或用無痕視窗試，不要急著改回去。</p></div>
 <div class="qa"><p class="q">打開是「不安全」或憑證錯誤？</p><p class="a">自訂網域剛加入時，SSL 還在發。到 Pages → Custom domains 看狀態是否為 Active。</p></div>
-<div class="qa"><p class="q">舊網址打開是 404？</p><p class="a">檢查 <code>_redirects</code> 是否放在上傳資料夾的最上層、檔名有沒有被加上 <code>.txt</code>；不在第 6 節表格裡的舊網址，要再補一行。</p></div>
-<div class="qa"><p class="q">GA4 沒有資料？</p><p class="a">新站已經內嵌 <code>G-Y2758WWD33</code>，不用另外設定；<b>只有 <code>www.soundyoung.com.tw</code> 會記錄</b>，<code>pages.dev</code>、github.io 預覽網址都不會送資料。即時報表看得到自己的瀏覽，就表示有在記錄；關鍵事件要等事件出現在清單後才能打開。</p></div>
+<div class="qa"><p class="q">舊網址打開是 404？</p><p class="a">舊網域決定不買（第 11 節），舊網址不會導到新站，合約到期、舊站關掉後就會打不開，這是預期的。新網域上打舊檔名才會用到 <code>_redirects</code>：檢查是否放在上傳資料夾的最上層、檔名有沒有被加上 <code>.txt</code>；不在第 6 節表格裡的舊網址，要再補一行。</p></div>
+<div class="qa"><p class="q">GA4 沒有資料？</p><p class="a">新站要先換成治療所自己的 GA4 評估 ID（<code>RUNBOOK.md</code> 步驟 3-1），舊的 <code>G-Y2758WWD33</code> 不沿用；<b>只有正式網址會記錄</b>（第 7 節換網域時一起換），<code>pages.dev</code>、github.io 預覽網址都不會送資料。即時報表看得到自己的瀏覽，就表示有在記錄；關鍵事件要等事件出現在清單後才能打開。</p></div>
 
 <div class="cards">
   <div class="card">
@@ -506,35 +506,34 @@ Get-ChildItem D:\soundyoung-sites\soundyoung-b -Recurse -Include *.html,*.xml,*.
     </ul>
   </div>
   <div class="card">
-    <h4><span class="dot pri"></span>給舊業者的一句話</h4>
+    <h4><span class="dot pri"></span>已決定（2026-12-11）</h4>
     <ul>
-      <li>請在合約到期前，把 <code>soundyoung.com.tw</code> 的註冊人變更為聲揚聯合治療所，並提供移轉授權碼與 DNS 管理權限。</li>
+      <li>舊網域 <code>soundyoung.com.tw</code> 不買，只用新網域（第 11 節）</li>
+      <li>GA4 開治療所自己的新資源，16 頁換成新 ID（<code>RUNBOOK.md</code> 步驟 3-1）</li>
+      <li>上線當天自己改 Google 商家、FB、LINE、IG、名片上的網址（<code>RUNBOOK.md</code> 清單）</li>
     </ul>
   </div>
   <div class="card">
     <h4><span class="dot warn"></span>還沒決定</h4>
     <ul>
-      <li>舊業者合約什麼時候到期</li>
-      <li>搜博科技是否同意把註冊人改成治療所、要不要收費（第 11 節）</li>
-      <li>沿用 <code>.com.tw</code> 還是改用新網域</li>
-      <li>網域移轉到哪家註冊商</li>
+      <li>新網站名稱（新網域）</li>
+      <li>舊業者合約什麼時候到期（到期後舊站關掉）</li>
+      <li>新的 <code>.tw</code> 網域在哪家註冊商買</li>
     </ul>
   </div>
 </div>
 
-<h3 id="s-vendor"><span class="num">11</span>跟搜博科技談網域轉移</h3>
-<p class="intro">2026-12-11 查 TWNIC WHOIS：<code>soundyoung.com.tw</code> 的註冊人單位是 Sober Tech Inc.（<b>搜博科技股份有限公司</b>），註冊商 HiNet，<b>2027-05-23 到期</b>。網域在業者名下，要業者配合才能改註冊人或改 DNS。下面這段可以直接傳給業者。</p>
-<div class="codebox">
-  <div class="hd"><b>給搜博科技</b><span>LINE 或 email 都可以用</span><span class="sp"></span><button class="cp" data-pre="1">複製</button></div>
-<pre style="white-space:pre-wrap;font-family:inherit;font-size:16px;line-height:1.8">您好，聲揚聯合治療所這邊想請教網站合約後續的安排。
-我們查 TWNIC 資料，soundyoung.com.tw 目前註冊在貴公司名下。這個網域是治療所的對外名稱，病患和合作單位都靠它找到我們，所以希望在合約結束前，協助辦理以下事項：
-
-1. 在 HiNet 把網域註冊人變更為「聲揚聯合治療所」，聯絡 email 改成治療所的信箱。
-2. 提供網域的移轉授權碼，或是 HiNet 的 DNS 管理權限。
-3. 把網站使用的 Google Analytics（G-Y2758WWD33），以及 Google 商家（如果是貴公司代管），加上治療所帳號的管理員權限。
-
-如果辦理這些需要費用，麻煩先告訴我們金額和需要準備的文件。想確認一下貴公司的合約到期日，以及方便辦理的時間。謝謝！</pre>
-</div>
+<h3 id="s-vendor"><span class="num">11</span>舊網域：決定不買（2026-12-11）</h3>
+<p class="intro">2026-12-11 查 TWNIC WHOIS：<code>soundyoung.com.tw</code> 的註冊人單位是 Sober Tech Inc.（<b>搜博科技股份有限公司</b>），註冊商 HiNet，<b>2027-05-23 到期</b>。業者要收轉讓費，<b>治療所決定不買，只用新網域</b>。</p>
+<div class="tw"><table>
+  <thead><tr><th>影響</th><th>說明</th><th>怎麼做</th></tr></thead>
+  <tbody>
+  <tr><td class="k">舊網址的排名</td><td>不承接。新網域從零開始累積；Search Console 的「網址變更」工具要能管理舊網域才能用，這次用不到。</td><td>上線後提交新網域的 <code>sitemap.xml</code></td></tr>
+  <tr><td class="k">GA4</td><td>舊的 <code>G-Y2758WWD33</code> 不在治療所名下，也不會拿到。不換的話，新站的瀏覽資料會進到別人的帳號。</td><td><code>RUNBOOK.md</code> 步驟 3-1（必做）</td></tr>
+  <tr><td class="k">各平台上的網址</td><td>Google 商家、FB、LINE、IG、名片、縣府早療名單都還寫舊網址。Google 商家如果是業者代管，要先拿到管理員權限才能改（還沒確認）。</td><td>上線當天照 <code>RUNBOOK.md</code> 的清單改</td></tr>
+  <tr><td class="k">舊網址最後會失效</td><td>合約到期、舊站關掉後，舊連結打不開；網域到期後可能被別人註冊。</td><td>2027-05-23 前後查一次 WHOIS，空出來由治療所註冊</td></tr>
+  </tbody>
+</table></div>
 
 <h3 id="s-traffic"><span class="num">12</span>現在能不能統計聲揚網址的瀏覽量？</h3>
 <p class="intro"><b>能，前提是拿得到 GA4 帳戶的權限。</b></p>
@@ -542,9 +541,9 @@ Get-ChildItem D:\soundyoung-sites\soundyoung-b -Recurse -Include *.html,*.xml,*.
   <thead><tr><th>情況</th><th>說明</th><th>怎麼做</th></tr></thead>
   <tbody>
   <tr><td class="k">舊官網現在就有在記錄</td><td><code>www.soundyoung.com.tw</code> 載入了 GA4 <code>G-Y2758WWD33</code>，所有造訪都記在這個 GA4 資源裡。誰的 Google 帳號有這個資源的權限，就看得到瀏覽次數、使用者數、來源和熱門頁面。</td><td>用有權限的帳號登入 GA4 看報表</td></tr>
-  <tr><td class="k">你現在大概看不到</td><td>這個資源很可能建在搜博或當初架站者的帳號底下（推論，沒有驗證）。</td><td>先問治療所有沒有人收過 GA 的邀請信；沒有的話，靠第 11 節第 3 項向搜博要權限</td></tr>
+  <tr><td class="k">你現在大概看不到</td><td>這個資源很可能建在搜博或當初架站者的帳號底下（推論，沒有驗證）。</td><td>先問治療所有沒有人收過 GA 的邀請信；沒有就看不到。舊網域決定不買（第 11 節），不再向業者要權限</td></tr>
   <tr><td class="k">demo 版本不會有數字</td><td>新版網站的 GA4 只在 <code>www.soundyoung.com.tw</code> 才送資料，朋友看 GitHub Pages demo 的瀏覽不會被記到；這是刻意的，避免 demo 流量混進正式數據。GitHub 的 Traffic 統計算的是有人瀏覽 repo 本身，不是 Pages 網站，所以也看不出 demo 被看了幾次。</td><td>不用處理</td></tr>
-  <tr><td class="k">拿不到舊權限也沒關係</td><td>換新網域時，可以用治療所自己的 Google 帳號開新的 GA4，再把 16 頁的 <code>G-Y2758WWD33</code> 換成新 ID。缺點是舊站的歷史數據拿不到。</td><td>這一步 <code>RUNBOOK.md</code> 還沒寫，要等確定權限拿不拿得到再補</td></tr>
+  <tr><td class="k">拿不到舊權限也沒關係</td><td>換新網域時，可以用治療所自己的 Google 帳號開新的 GA4，再把 16 頁的 <code>G-Y2758WWD33</code> 換成新 ID。缺點是舊站的歷史數據拿不到。</td><td><code>RUNBOOK.md</code> 步驟 3-1（必做）</td></tr>
   </tbody>
 </table></div>
 

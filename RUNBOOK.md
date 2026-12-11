@@ -21,8 +21,8 @@
 | `ALT_DOMAIN` | `<NEW_NAME>.tw` | 第二個網域，防止被搶註；整站 301 轉到 `MAIN_HOST` |
 | `SITE_DIR` | `soundyoung-b`（**未拍板**：B 或 `soundyoung-b-fancy`） | 要上線的資料夾 |
 | `PAGES_PROJECT` | `<待定>` | Cloudflare Pages 專案名稱，預覽網址是 `https://<PAGES_PROJECT>.pages.dev` |
-| `GA4_ID` | `G-Y2758WWD33`（舊站沿用；屬性在誰的帳號下**待查證**，推測是搜博） | 拿不到舊屬性權限時，改成新屬性的評估 ID（步驟 3-1） |
-| `OLD_DOMAIN` | `www.soundyoung.com.tw` | 註冊人是搜博科技（TWNIC WHOIS，2026-12-10 查），HiNet 代管，2027-05-23 到期。業者是否配合：**待回覆** |
+| `GA4_ID` | `<待填>`（新屬性的評估 ID） | 舊站的 `G-Y2758WWD33` 不沿用，步驟 3-1 換掉 |
+| `OLD_DOMAIN` | `www.soundyoung.com.tw` | 註冊人是搜博科技（TWNIC WHOIS，2026-12-10 查），HiNet 代管，2027-05-23 到期。**不買**（2026-12-11 決定，見步驟 10） |
 
 repo：`D:\soundyoung-sites`（GitHub `bartester1/soundyoung-website`，Public）。push 到 main 就是 release。
 
@@ -74,8 +74,8 @@ repo：`D:\soundyoung-sites`（GitHub `bartester1/soundyoung-website`，Public�
   不要改成 `Select-String -SimpleMatch -AllMatches` 算：PowerShell 5.1 在 SimpleMatch 模式下不會填 `Matches`，結果永遠是 0，舊網域殘留時也會顯示通過（2026-12-10 實測）。
 - 通過條件：old 0、new 132、ga4 guard 16；`git diff` 中文沒有亂碼。
 
-### 3-1. 條件步驟：拿不到舊 GA4 權限 → 開新 GA4、換評估 ID
-- 什麼時候做：`SITE_DIR` 16 頁用的是舊站的 GA4 `G-Y2758WWD33`。治療所拿不到這個屬性的管理員權限時做這步；拿得到就跳過，保留舊 ID。
+### 3-1. 🤖＋👤 開新 GA4、換評估 ID（必做）
+- 為什麼必做：`SITE_DIR` 16 頁用的是舊站的 GA4 `G-Y2758WWD33`，屬性不在治療所名下；舊網域決定不買（步驟 10），這個屬性也不會拿到。
 - 要跟步驟 3 放在同一次 release（步驟 5）。沒換就上線，新站的瀏覽資料會進到別人的屬性。舊屬性的歷史資料不會搬到新屬性。
 - 👤 用治療所的 Google 帳號開 GA4：建立帳戶與資源 → 資料串流選「網站」，網址填 `https://<MAIN_HOST>` → 複製「評估 ID」（`G-` 開頭），填進變數 `GA4_ID`。（憑記憶、未驗證）
 - 🤖 換 ID：每頁 2 處（載入 `gtag/js?id=` 的網址、`gtag('config',…)`），16 頁共 32 處。
@@ -121,7 +121,7 @@ repo：`D:\soundyoung-sites`（GitHub `bartester1/soundyoung-website`，Public�
   /content-4.html    /article-4.html    301
   /content-3.html    /article-5.html    301
   ```
-- 這個檔只在舊網域也導到新站時才有用（步驟 10）。先放進去沒有副作用，GitHub Pages 預覽會忽略它。
+- 這個檔只在舊網域也導到新站時才有用。舊網域決定不買（步驟 10），目前用不到；放著沒有副作用，GitHub Pages 預覽也會忽略它。
 - 通過條件：13 行；檔名不是 `_redirects.txt`；開頭沒有 BOM（`EF BB BF`）。
 
 ### 5. 🤖 commit＋push（release）
@@ -158,17 +158,16 @@ repo：`D:\soundyoung-sites`（GitHub `bartester1/soundyoung-website`，Public�
   - V4：`APEX`、`ALT_DOMAIN`（含 `www.`）都 301 到 `https://<MAIN_HOST>` 加原路徑。
   - curl 沒加 `-k` 也能連，代表 SSL 有效。
 
-### 10. 條件步驟：舊網域 `OLD_DOMAIN`（業者配合才做）
-| 業者回覆 | 做法 | 誰 |
-|---|---|---|
-| 肯把註冊人改成治療所，或交出 DNS 管理權 | 把 `soundyoung.com.tw` 的 NS 改到 Cloudflare，加 Redirect Rule：整站轉 `https://<MAIN_HOST>` 加原路徑。舊檔名再由 `_redirects` 接手，會轉兩次，可以接受 | 👤 改 NS、設規則；🤖 用 V4 驗證，網域換成舊網域 |
-| 不給 | 跳過這一步；舊網址的排名不承接。告訴治療所更新 Google 商家、LINE、FB、名片上的網址 | 👤 |
-| 還沒回覆 | 先做 1～9 步上線新站；這一步留著，不卡上線 | — |
+### 10. 舊網域 `OLD_DOMAIN`：不買（2026-12-11 決定）
+- 業者要收轉讓費，治療所決定不買，只用新網域。舊網域不改 NS、不設轉址。
+- 影響：舊網址的 Google 排名不承接；Search Console 的「網址變更」工具要能管理舊網域才能用，這次用不到。
+- 👤 上線當天照「上線當天改網址清單」把各平台的網址改成 `https://<MAIN_HOST>`。
+- 👤 2027-05-23（舊網域到期日）前後查一次 TWNIC WHOIS；空出來時由治療所註冊，再補做轉址。搶不到也不影響新站。
 
 ### 11. 👤＋🤖 GA4 與 Search Console
-- 🤖 先跑 V1 的 ga4 guard，確認 16 頁判斷的都是 `MAIN_HOST`；有做步驟 3-1 的話，再跑 V5 確認 ID 是 `GA4_ID`。
+- 🤖 先跑 V1 的 ga4 guard，確認 16 頁判斷的都是 `MAIN_HOST`；再跑 V5 確認 ID 是 `GA4_ID`。
 - 👤 用手機開正式網址，點一次電話、一次 LINE。GA4 → 即時，要看得到 `contact_phone`、`contact_line`。24 小時內到「事件」把這兩個標成關鍵事件。（憑記憶、未驗證）
-- 👤 Search Console：新增 `MAIN_HOST` 資源並提交 `sitemap.xml`。舊網域如果有完成步驟 10，再用「網址變更」工具。（憑記憶、未驗證）
+- 👤 Search Console：新增 `MAIN_HOST` 資源並提交 `sitemap.xml`。（憑記憶、未驗證）
 
 ---
 
@@ -240,6 +239,4 @@ foreach ($h in '<APEX>','<ALT_DOMAIN>','www.<ALT_DOMAIN>') {
 ## 未拍板
 - `NEW_NAME`：新網站名稱。
 - `SITE_DIR`：B 還是 B 華麗版。
-- 舊網域：業者是否配合（步驟 10）。
-- 舊 GA4 `G-Y2758WWD33`：治療所拿不拿得到權限，決定要不要做步驟 3-1。
 - repo 是否轉到治療所的 GitHub 帳號。
