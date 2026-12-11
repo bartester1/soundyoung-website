@@ -21,6 +21,7 @@
 | `ALT_DOMAIN` | `<NEW_NAME>.tw` | 第二個網域，防止被搶註；整站 301 轉到 `MAIN_HOST` |
 | `SITE_DIR` | `soundyoung-b`（**未拍板**：B 或 `soundyoung-b-fancy`） | 要上線的資料夾 |
 | `PAGES_PROJECT` | `<待定>` | Cloudflare Pages 專案名稱，預覽網址是 `https://<PAGES_PROJECT>.pages.dev` |
+| `GA4_ID` | `G-Y2758WWD33`（舊站沿用；屬性在誰的帳號下**待查證**，推測是搜博） | 拿不到舊屬性權限時，改成新屬性的評估 ID（步驟 3-1） |
 | `OLD_DOMAIN` | `www.soundyoung.com.tw` | 註冊人是搜博科技（TWNIC WHOIS，2026-12-10 查），HiNet 代管，2027-05-23 到期。業者是否配合：**待回覆** |
 
 repo：`D:\soundyoung-sites`（GitHub `bartester1/soundyoung-website`，Public）。push 到 main 就是 release。
@@ -72,6 +73,36 @@ repo：`D:\soundyoung-sites`（GitHub `bartester1/soundyoung-website`，Public�
   ```
   不要改成 `Select-String -SimpleMatch -AllMatches` 算：PowerShell 5.1 在 SimpleMatch 模式下不會填 `Matches`，結果永遠是 0，舊網域殘留時也會顯示通過（2026-12-10 實測）。
 - 通過條件：old 0、new 132、ga4 guard 16；`git diff` 中文沒有亂碼。
+
+### 3-1. 條件步驟：拿不到舊 GA4 權限 → 開新 GA4、換評估 ID
+- 什麼時候做：`SITE_DIR` 16 頁用的是舊站的 GA4 `G-Y2758WWD33`。治療所拿不到這個屬性的管理員權限時做這步；拿得到就跳過，保留舊 ID。
+- 要跟步驟 3 放在同一次 release（步驟 5）。沒換就上線，新站的瀏覽資料會進到別人的屬性。舊屬性的歷史資料不會搬到新屬性。
+- 👤 用治療所的 Google 帳號開 GA4：建立帳戶與資源 → 資料串流選「網站」，網址填 `https://<MAIN_HOST>` → 複製「評估 ID」（`G-` 開頭），填進變數 `GA4_ID`。（憑記憶、未驗證）
+- 🤖 換 ID：每頁 2 處（載入 `gtag/js?id=` 的網址、`gtag('config',…)`），16 頁共 32 處。
+  ```powershell
+  $dir = 'D:\soundyoung-sites\<SITE_DIR>'
+  $oldId = 'G-Y2758WWD33'
+  $newId = '<GA4_ID>'
+  if ($newId -notmatch '^G-[A-Z0-9]{6,12}$') { throw "GA4_ID 格式不對：$newId" }
+  Get-ChildItem $dir -Recurse -Include *.html | ForEach-Object {
+    $t = [IO.File]::ReadAllText($_.FullName)
+    if ($t.Contains($oldId)) {
+      [IO.File]::WriteAllText($_.FullName, $t.Replace($oldId, $newId), (New-Object Text.UTF8Encoding $false))
+    }
+  }
+  ```
+- 驗證 V5：
+  ```powershell
+  $dir = 'D:\soundyoung-sites\<SITE_DIR>'
+  $newId = '<GA4_ID>'
+  $files = Get-ChildItem $dir -Recurse -Include *.html
+  $cnt = $files | ForEach-Object { [regex]::Matches([IO.File]::ReadAllText($_.FullName), [regex]::Escape($newId)).Count }
+  $old = ($files | ForEach-Object { [regex]::Matches([IO.File]::ReadAllText($_.FullName), 'G-Y2758WWD33').Count } | Measure-Object -Sum).Sum
+  "old id: $old"
+  "new id: " + ($cnt | Measure-Object -Sum).Sum
+  "pages with 2: " + @($cnt | Where-Object { $_ -eq 2 }).Count
+  ```
+- 通過條件：old id 0、new id 32、pages with 2 是 16。上線後照步驟 11 用手機點一次，新屬性的「即時」要看得到事件。
 
 ### 4. 🤖 放舊網址轉址檔 `_redirects`
 - 在 `<SITE_DIR>\_redirects` 建檔。檔名沒有副檔名，存 UTF-8 無 BOM，內容如下：
@@ -135,7 +166,7 @@ repo：`D:\soundyoung-sites`（GitHub `bartester1/soundyoung-website`，Public�
 | 還沒回覆 | 先做 1～9 步上線新站；這一步留著，不卡上線 | — |
 
 ### 11. 👤＋🤖 GA4 與 Search Console
-- 🤖 先跑 V1 的 ga4 guard，確認 16 頁判斷的都是 `MAIN_HOST`。
+- 🤖 先跑 V1 的 ga4 guard，確認 16 頁判斷的都是 `MAIN_HOST`；有做步驟 3-1 的話，再跑 V5 確認 ID 是 `GA4_ID`。
 - 👤 用手機開正式網址，點一次電話、一次 LINE。GA4 → 即時，要看得到 `contact_phone`、`contact_line`。24 小時內到「事件」把這兩個標成關鍵事件。（憑記憶、未驗證）
 - 👤 Search Console：新增 `MAIN_HOST` 資源並提交 `sitemap.xml`。舊網域如果有完成步驟 10，再用「網址變更」工具。（憑記憶、未驗證）
 
@@ -210,4 +241,5 @@ foreach ($h in '<APEX>','<ALT_DOMAIN>','www.<ALT_DOMAIN>') {
 - `NEW_NAME`：新網站名稱。
 - `SITE_DIR`：B 還是 B 華麗版。
 - 舊網域：業者是否配合（步驟 10）。
+- 舊 GA4 `G-Y2758WWD33`：治療所拿不拿得到權限，決定要不要做步驟 3-1。
 - repo 是否轉到治療所的 GitHub 帳號。
