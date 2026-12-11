@@ -282,7 +282,7 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
 <h3 id="s-steps"><span class="num">1</span>五步驟</h3>
 <ol class="steps">
   <li><b>買新網域</b> —— <code>.com</code> 在 Cloudflare 買、<code>.tw</code> 在台灣註冊商買，註冊人寫治療所（第 4 節）。</li>
-  <li><b>上傳到 Cloudflare Pages</b> —— 先拿到 <code>xxx.pages.dev</code> 測試網址，全站點過一遍（第 5 節）。</li>
+  <li><b>Cloudflare Pages 連 GitHub</b> —— push 就自動部署，先拿到 <code>xxx.pages.dev</code> 測試網址，全站點過一遍（第 5 節）。</li>
   <li><b>設 301 轉址</b> —— 沒有 www 的根網域和 <code>.tw</code> 都轉到主網址 <code>www.&lt;新名稱&gt;.com</code>（第 6 節）。</li>
   <li><b>綁定新網域、改各平台網址</b> —— 加入自訂網域後 SSL 會自動發；新站能開後，當天把 Google 商家、FB、LINE、IG 的網址改成新網址，舊站最後才停（第 9 節）。</li>
   <li><b>GA4 設定關鍵事件</b> —— 把電話、LINE 點擊設成關鍵事件（第 8 節）。</li>
@@ -373,20 +373,21 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
 </div>
 
 <h3 id="s-cf"><span class="num">5</span>Cloudflare Pages 部署</h3>
+<p class="intro">Cloudflare Pages 連 GitHub repo <code>bartester1/soundyoung-website</code>，<b>push 到 main 就自動部署</b>，不用手動拖檔上傳。指令與驗證見 <code>RUNBOOK.md</code> 步驟 5～9。</p>
 <div class="box plain">
-  <h4>上傳步驟</h4>
+  <h4>第一次設定（只做一次）</h4>
   <ol class="tight" style="padding-left:24px">
     <li>到 <code>dash.cloudflare.com</code> 註冊帳號（用治療所信箱）。</li>
-    <li>Workers &amp; Pages → Create → Pages → <b>Upload assets</b>。</li>
-    <li>把 <code>D:\soundyoung-sites\soundyoung-b\</code> <b>裡面的檔案</b>（不是資料夾本身）連同第 6 節的 <code>_redirects</code> 一起拖進去；<code>index.html</code> 要在最上層，<code>404.html</code> 才會生效。</li>
-    <li>部署完成後會得到 <code>&lt;專案名&gt;.pages.dev</code>：16 頁都點過一遍，用手機也看一次。</li>
+    <li>Workers &amp; Pages → Create → Pages → <b>Connect to Git</b> → 授權 GitHub → 選 <code>bartester1/soundyoung-website</code>（憑記憶、未驗證）。</li>
+    <li>建置設定：Production branch <code>main</code>、Framework preset None、Build command 留空、<b>Build output directory 填要上線的資料夾</b>（例如 <code>soundyoung-b</code>，B 或華麗版還沒定）。這個資料夾裡要有 <code>index.html</code>、<code>404.html</code> 和第 6 節的 <code>_redirects</code>。</li>
+    <li>部署完成後會得到 <code>&lt;專案名&gt;.pages.dev</code>：16 頁都點過一遍，用手機也看一次（<code>RUNBOOK.md</code> 步驟 7 的 V2、V3）。</li>
     <li>Pages 專案 → Custom domains → 加入 <code>www.&lt;新名稱&gt;.com</code>（以及沒有 www 的根網域），照畫面指示設 CNAME；SSL 自動發。<b>根網域 <code>&lt;新名稱&gt;.com</code> 和 <code>.tw</code> 要設 301 轉到 <code>www</code></b>（第 6 節）：GA4 只在主網址記錄，從其他網域進來的瀏覽不會記到。</li>
   </ol>
 </div>
 <div class="tw"><table>
   <thead><tr><th style="width:24%">日後維護</th><th>做法</th></tr></thead>
   <tbody>
-  <tr><td class="k">改某一頁</td><td>編輯對應的 <code>.html</code>（全站樣式在 <code>assets/style.css</code>），再重新上傳整個資料夾</td></tr>
+  <tr><td class="k">改某一頁</td><td>編輯對應的 <code>.html</code>（全站樣式在 <code>assets/style.css</code>），commit 後 push 到 main，大約 1 分鐘自動上線；改壞了在 Cloudflare Deployments 回上一版，或 <code>git revert</code> 再 push</td></tr>
   <tr><td class="k">新增文章</td><td>複製 <code>article-5.html</code> 改成 <code>article-6.html</code>，在 <code>articles.html</code> 加卡片、<code>sitemap.xml</code> 加一行</td></tr>
   <tr><td class="k">換照片</td><td>放進 <code>assets/img/</code>，長邊縮到 1000px 以內，再改 <code>&lt;img src&gt;</code></td></tr>
   </tbody>
@@ -443,7 +444,7 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
   <h4>驗證時要注意</h4>
   <ul class="tight" style="margin-bottom:0">
     <li><b>舊站不管什麼網址都回 HTTP 200</b>（實測一個不存在的網址也回 200），所以不能用狀態碼判斷舊站有哪些頁；上表是用頁面標題逐頁核對的。</li>
-    <li><code>_redirects</code> 在 Cloudflare 上還沒實測：上傳後在 <code>pages.dev</code> 網址開 <code>/yuyanz.html</code>，確認有跳到語言治療頁。</li>
+    <li><code>_redirects</code> 在 Cloudflare 上還沒實測：部署後在 <code>pages.dev</code> 網址開 <code>/yuyanz.html</code>，確認有跳到語言治療頁。</li>
   </ul>
 </div>
 
